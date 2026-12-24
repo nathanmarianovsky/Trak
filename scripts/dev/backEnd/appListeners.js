@@ -1320,12 +1320,14 @@ Driver function for adding all helper listeners.
 	- ipc provides the means to operate the Electron app.
 	- log provides the means to create application logs to keep track of what is going on.
 	- mainWindow is an object referencing the primary window of the Electron app.
+	- defWidth and defHeight are the default width and height of the primary window.
 
 */
-exports.addHelperListeners = (log, ipc, mainWindow) => {
+exports.addHelperListeners = (log, ipc, mainWindow, defWidth, defHeight) => {
 	// Handles the fetching of the primary window's current height in order to provide the necessary difference for the index page table height to be updated.
 	ipc.on("getAppHeight", event => {
-		event.sender.send("appHeight", mainWindow.getBounds().height - 800);
+		const bds = mainWindow.getBounds();
+		event.sender.send("appHeight", [bds.height - 800, bds.width == defWidth && bds.height == defHeight]);
 	});
 
   	// Checks the validity of a user given path.
@@ -1384,7 +1386,7 @@ exports.addListeners = (app, shell, BrowserWindow, path, fs, log, crypto, dev, i
 	// Add the listeners associated to log actions.
 	exports.addLogListeners(shell, path, fs, log, ipc, tools, originalPath);
 	// Add the listeners which act as tools for the front-end.
-	exports.addHelperListeners(log, ipc, mainWindow);
+	exports.addHelperListeners(log, ipc, mainWindow, primaryWindowWidth, primaryWindowHeight);
 };
 
 

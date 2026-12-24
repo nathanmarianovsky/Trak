@@ -131,7 +131,7 @@
 }
 
 #resizeWindow {
-	cursor: pointer;
+	cursor: default;
 }
 
 #searchBarDiv1 {

@@ -459,7 +459,10 @@ ipcRenderer.on("loadRows", (event, diff) => {
         if(recordsArr.length > 0) { document.getElementById("updateBookmark").style.display = "inline-block"; }
         // Listen for a window resize event in order to change the table height.
         window.addEventListener("resize", () => ipcRenderer.send("getAppHeight"));
-        ipcRenderer.on("appHeight", (ev, newTableDiff) => tableDiv.style.height = (newTableDiff + 467) + "px");
+        ipcRenderer.on("appHeight", (ev, res) => {
+            tableDiv.style.height = (res[0] + 467) + "px";
+            document.getElementById("resizeWindow").style.cursor = (res[1] ? "default" : "pointer");
+        });
         document.getElementById("preloader").style.setProperty("display", "none", "important");
         // Hide the vertical scroll bar.
         document.body.style.overflowY = "hidden";
