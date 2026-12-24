@@ -292,28 +292,28 @@ const passProcess = openingWindow => {
 																						// If a current configuration exists then edit the appropriate styles in the styles.css file.
 																						const reg1 = new RegExp(configObj.original.primaryColor.toLowerCase(), "g"),
 																							reg2 = new RegExp(configObj.original.secondaryColor.toLowerCase(), "g"),
-																							reg3 = new RegExp("color:black", "g"),
-																							reg4 = new RegExp(".material-icons{color:white", "g"),
-																							reg5 = new RegExp("nav .tap-target-wave .material-icons{color:black", "g"),
-																							reg6 = new RegExp(".relatedContentBtn i{color:white", "g"),
-																							reg7 = new RegExp("border-bottom-color:black", "g"),
-																							reg8 = new RegExp("border-right-color:black", "g"),
-																							reg9 = new RegExp("fill:black", "g"),
+																							reg3 = new RegExp("color:#000", "g"),
+																							reg4 = new RegExp(".material-icons{color:#fff", "g"),
+																							reg5 = new RegExp("nav .tap-target-wave .material-icons{color:#000", "g"),
+																							reg6 = new RegExp(".relatedContentBtn i{color:#fff", "g"),
+																							reg7 = new RegExp("border-bottom-color:#000", "g"),
+																							reg8 = new RegExp("border-right-color:#000", "g"),
+																							reg9 = new RegExp("fill:#000", "g"),
 																							reg10 = new RegExp("color-scheme:light", "g"),
 																							reg11 = new RegExp(".autocomplete-content li .highlight{color:#444", "g"),
-																							reg12 = new RegExp(".bookmarkInfoIcon{color:black", "g");
+																							reg12 = new RegExp(".bookmarkInfoIcon{color:#000", "g");
 																						stylesFile = stylesFile.replace(reg1, configObj.current.primaryColor);
 																						stylesFile = stylesFile.replace(reg2, configObj.current.secondaryColor);
-																						stylesFile = stylesFile.replace(reg3, lightCondition ? "color:black" : "color:white");
-																						stylesFile = stylesFile.replace(reg4, darkCondition ? ".material-icons{color:white" : ".material-icons{color:black");
-																						stylesFile = stylesFile.replace(reg5, darkCondition ? "nav .tap-target-wave .material-icons{color:black" : "nav .tap-target-wave .material-icons{color:white");
-																						stylesFile = stylesFile.replace(reg6, darkCondition ? ".relatedContentBtn i{color:white" : ".relatedContentBtn i{color:black");
-																						stylesFile = stylesFile.replace(reg7, lightCondition ? "border-bottom-color:black" : "border-bottom-color:white");
-																						stylesFile = stylesFile.replace(reg8, lightCondition ? "border-right-color:black" : "border-right-color:white");
-																						stylesFile = stylesFile.replace(reg9, lightCondition ? "fill:black" : "fill:white");
+																						stylesFile = stylesFile.replace(reg3, lightCondition ? "color:#000" : "color:#fff");
+																						stylesFile = stylesFile.replace(reg4, darkCondition ? ".material-icons{color:#fff" : ".material-icons{color:#000");
+																						stylesFile = stylesFile.replace(reg5, darkCondition ? "nav .tap-target-wave .material-icons{color:#000" : "nav .tap-target-wave .material-icons{color:#fff");
+																						stylesFile = stylesFile.replace(reg6, darkCondition ? ".relatedContentBtn i{color:#fff" : ".relatedContentBtn i{color:#000");
+																						stylesFile = stylesFile.replace(reg7, lightCondition ? "border-bottom-color:#000" : "border-bottom-color:#fff");
+																						stylesFile = stylesFile.replace(reg8, lightCondition ? "border-right-color:#000" : "border-right-color:#fff");
+																						stylesFile = stylesFile.replace(reg9, lightCondition ? "fill:#000" : "fill:#fff");
 																						stylesFile = stylesFile.replace(reg10, lightCondition ? "color-scheme:light" : "color-scheme:dark");
 																						stylesFile = stylesFile.replace(reg11, lightCondition ? ".autocomplete-content li .highlight{color:#444" : ".autocomplete-content li .highlight{color:" + tools.invertColor("#444"));
-																						stylesFile = stylesFile.replace(reg12, darkCondition ? ".bookmarkInfoIcon{color:white" : ".bookmarkInfoIcon{color:black");
+																						stylesFile = stylesFile.replace(reg12, darkCondition ? ".bookmarkInfoIcon{color:#fff" : ".bookmarkInfoIcon{color:#000");
 																						if(categoryActiveArr.filter(elem => elem == true).length == 1) {
 																							stylesFile += "#addRecordsNav{display:none;}";
 																						}

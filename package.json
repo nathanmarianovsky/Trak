@@ -13,25 +13,25 @@
         "check-internet-connected": "^2.0.6",
         "download-github-release": "^0.3.2",
         "electron-context-menu": "^3.6.1",
-        "electron-log": "^5.2.0",
+        "electron-log": "^5.4.4",
         "exceljs": "^4.4.0",
-        "fs-extra": "^11.2.0",
+        "fs-extra": "^11.4.1",
         "goodreads-scraper": "^1.4.4",
         "is-valid-path": "^0.1.1",
-        "mal-scraper": "^2.13.1",
+        "mal-scraper": "^2.13.2",
         "movier": "^3.0.8",
-        "semver": "^7.6.3",
+        "semver": "^7.8.6",
         "zip-local": "^0.3.5"
     },
     "devDependencies": {
-        "@node-minify/core": "^8.0.6",
-        "@node-minify/uglify-js": "^8.0.6",
-        "@node-minify/yui": "^8.0.6",
-        "cheerio": "^1.0.0",
+        "@node-minify/core": "^11.1.0",
+        "@node-minify/cssnano": "^11.1.0",
+        "@node-minify/uglify-js": "^11.1.0",
+        "cheerio": "^1.2.0",
         "cli-progress": "^3.12.0",
-        "electron": "^32.0.2",
+        "electron": "^45.8.2",
         "electron-builder": "^25.0.5",
-        "html-minifier": "^4.0.0",
+        "html-minifier-terser": "^7.2.0",
         "node-minify": "^3.6.0"
     },
     "scripts": {
@@ -70,5 +70,9 @@
         "snap": {
             "artifactName": "Trak-Linux-${arch}.snap"
         }
+    },
+    "allowScripts": {
+        "core-js@2.6.12": true,
+        "electron@32.3.3": true
     }
 }
