@@ -86,6 +86,7 @@ exports.addConfigurationListeners = (path, fs, log, ipc, originalPath) => {
 Driver function for adding all titlebar listeners.
 
 	- BrowserWindow and ipc provide the means to operate the Electron app.
+	- winWidth and winHeight represent the default width and height of the primary window.
 
 */
 exports.addTitlebarListeners = (BrowserWindow, ipc, winWidth, winHeight) => {

@@ -823,25 +823,21 @@ window.addEventListener("load", () => {
         const assortmentTable = tableBody;
         let assortment = Array.from(assortmentTable.children);
         // Sort the records only if at least two records exist.
-        if(assortment.length > 0) {
-            // Sort in alphabetical order from top to bottom based on the record rating.
-            if(e.target.textContent == "expand_less") {
-                assortment.sort((lhs, rhs) => {
-                    let lhsVal = lhs.children[3].children[0].textContent != "" ? parseFloat(lhs.children[3].children[0].textContent) : -1,
-                        rhsVal = rhs.children[3].children[0].textContent != "" ? parseFloat(rhs.children[3].children[0].textContent) : -1;
-                    return lhsVal - rhsVal;
-                });
-                e.target.textContent = "expand_more";
-            }
-            // Sort in alphabetical order from bottom to top based on the record rating.
-            else if(e.target.textContent == "expand_more") {
-                assortment.sort((lhs, rhs) => {
-                    let lhsVal = lhs.children[3].children[0].textContent != "" ? parseFloat(lhs.children[3].children[0].textContent) : -1,
-                        rhsVal = rhs.children[3].children[0].textContent != "" ? parseFloat(rhs.children[3].children[0].textContent) : -1;
-                    return rhsVal - lhsVal;
-                });
-                e.target.textContent = "expand_less";
-            }
+        if(assortment.length > 1) {
+            // Determine which mode the sorting needs to follow.
+            let less = e.target.textContent == "expand_less";
+            // Sort from top to bottom or vice versa based on the record rating.
+            assortment.sort((lhs, rhs) => {
+                // Convert the rating value to a float for each record.
+                let lhsText = lhs.children[3].children[0].textContent,
+                    rhsText = rhs.children[3].children[0].textContent,
+                    lhsVal = lhsText != "" && lhsText != "N/A" ? parseFloat(lhsText) : -1,
+                    rhsVal = rhsText != "" && rhsText != "N/A" ? parseFloat(rhsText) : -1;
+                // Return the positive or negative difference depending on the mode.
+                return (less ? lhsVal - rhsVal : rhsVal - lhsVal);
+            });
+            // Update the rating sorting icon on the primary window.
+            e.target.textContent = (less ? "expand_more" : "expand_less");
             // Clear the table and refill it with the ordered records.
             assortmentTable.innerHTML = "";
             for(let z = 0; z < assortment.length; z++) {
