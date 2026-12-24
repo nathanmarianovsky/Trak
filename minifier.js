@@ -1,32 +1,36 @@
 /*
 
-Declare all of the necessary variables.
+BASIC DETAILS: This file handles the minification of the application files. By design all packaged binaries are to be bundled with the minified files.
 
-	- htmlMinify provides the tool used to compress html files.
-	- minify provides the tool used to compress css and js files.
-	- CSSnano and uglifyJS provide the compression algorithms for css and js files, respectively.
-	- cliProgress provides the means to display a load bar on the command line interface.
-	- fs and path provide the means to work with local files.
-	- cheerio provides a jQuery-like library to work with html files in the back-end.
+   - minifyFiles: Function encompassing all minification processes.
 
 */
-// const htmlMinifyLib = require("html-minifier-terser").minify,
-// 	minifyLib = require("@node-minify/core").minify,
-// 	cssNanoLib = require("@node-minify/cssnano").cssnano,
-// 	uglifyJSLib = require("@node-minify/uglify-js"),
-// 	cliProgressLib = require("cli-progress"),
-// 	fsLib = require("fs-extra"),
-// 	pathLib = require("path"),
-// 	cheerioLib = require("cheerio"),
-// 	logLib = require("electron-log"),
-// 	storeVar = process.argv.includes("--store");
 
 
 
-// logLib.info("The minification process for the application has initiated.");
+/*---------------------------------------------------------------------------------------------------------------------*/
+
+
+
+/*
+
+Processes the minification of css, html and js files to be used in runtime.
+
+   - htmlMinify compresses html files.
+   - minify compresses both css and js files.
+   - cssnano is the compression algorithm for css files.
+   - uglifyJS is the compression algorithm for js files.
+   - cliProgress displays a load bar on the command line interface.
+   - fs and path provide the means to work with local files.
+   - cheerio is a jQuery-like library that modifies html files in the back-end.
+
+*/
 const minifyFiles = async (htmlMinify, minify, cssnano, uglifyJS, cliProgress, fs, path, cheerio, log, store) => {
-	log.initialize();
+	// Declare the start of the minification process.
 	log.info("The minification process for the application has initiated.");
+
+
+
 	// Append the appropriate sections to the html files.
 	log.info("Adding sections to appropriate html Files.");
 	const htmlSettingsList = ["index.html", "addRecord.html"],
@@ -259,6 +263,18 @@ const minifyFiles = async (htmlMinify, minify, cssnano, uglifyJS, cliProgress, f
 
 
 
+/*
+
+Import all of the necessary variables.
+
+	- html-minifier-terser provides the tool used to compress html files.
+	- @node-minify/core provides the tool used to compress css and js files.
+	- @node-minify/cssnano and @node-minify/uglify-js provide the compression algorithms for css and js files, respectively.
+	- cli-progress provides the means to display a load bar on the command line interface.
+	- fs-extra and path provide the means to work with local files.
+	- cheerio provides a jQuery-like library to work with html files in the back-end.
+
+*/
 Promise.all([
 	import("html-minifier-terser"),
     import("@node-minify/core"),
@@ -271,8 +287,10 @@ Promise.all([
 	import("electron-log/main"),
 	process.argv.includes("--store")
 ]).then(([html, core, css, js, cli, fsLib, pathLib, cheerioLib, logLib, storeVar]) => {
+	// Once all imports are done initialize the minification process.
     return minifyFiles(html.minify, core.minify, css.cssnano, js.uglifyJs, cli, fsLib.default, pathLib.default, cheerioLib, logLib.default, storeVar);
 }).catch(err => {
+	// If an error occured in the import or minification process display a message with the error stack.
     console.error("The minification process failed: " + err.stack);
     process.exitCode = 1;
 });
