@@ -88,7 +88,7 @@ Driver function for adding all titlebar listeners.
 	- BrowserWindow and ipc provide the means to operate the Electron app.
 
 */
-exports.addTitlebarListeners = (BrowserWindow, ipc) => {
+exports.addTitlebarListeners = (BrowserWindow, ipc, winWidth, winHeight) => {
 	// Handles the minimizing of a window.
 	ipc.on("minimizeWindow", event => BrowserWindow.getFocusedWindow().minimize());
 
@@ -100,6 +100,14 @@ exports.addTitlebarListeners = (BrowserWindow, ipc) => {
 
 	// Handles the closing of a window.
 	ipc.on("closeWindow", event => BrowserWindow.getFocusedWindow().close());
+
+	// Handles the resizing of a window to default size.
+	ipc.on("resizeWindow", event => {
+		const curWin = BrowserWindow.getFocusedWindow();
+		if(curWin.isMaximized()) { curWin.unmaximize(); }
+		curWin.setSize(winWidth, winHeight);
+		curWin.center();
+	});
 };
 
 
@@ -1353,7 +1361,7 @@ exports.addListeners = (app, shell, BrowserWindow, path, fs, log, crypto, dev, i
 	// Add the configuration listeners.
 	exports.addConfigurationListeners(path, fs, log, ipc, originalPath);
 	// Add the titlebar listeners.
-	exports.addTitlebarListeners(BrowserWindow, ipc);
+	exports.addTitlebarListeners(BrowserWindow, ipc, primaryWindowWidth, primaryWindowHeight);
 	// Add the basic listeners.
 	exports.addBasicListeners(app, shell, BrowserWindow, path, fs, log, dev, ipc, tools, hiddenArr, updateCondition, mainWindow, loadWindow, originalPath, primaryWindowWidth, primaryWindowHeight, primaryWindowFullscreen);
 	// Add the listeners associated to all types of records.

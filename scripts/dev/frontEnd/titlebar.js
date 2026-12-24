@@ -32,7 +32,8 @@ const windowControls = () => {
     const minButton = document.getElementById("minButton"),
         maxButton = document.getElementById("maxButton"),
         restoreButton = document.getElementById("restoreButton"),
-        closeButton = document.getElementById("closeButton");
+        closeButton = document.getElementById("closeButton"),
+        resizeButton = document.getElementById("resizeWindow");
     // Listen for a click event on the minimize button in order to minimize an application window.
     minButton.addEventListener("click", event => {
         ipcRenderer.send("minimizeWindow");
@@ -54,6 +55,10 @@ const windowControls = () => {
     // Listen for a click event on the close button in order to close an application window.
     closeButton.addEventListener("click", event => {
         ipcRenderer.send("closeWindow");
+    });
+    // Listen for a click event on the resize button in order to center the primary window with its default size parameters.
+    resizeButton.addEventListener("click", event => {
+        ipcRenderer.send("resizeWindow");
     });
 };
 
