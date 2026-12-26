@@ -631,6 +631,10 @@ exports.addRecordListeners = (shell, BrowserWindow, path, fs, log, dev, ipc, too
 		});
 	});
 
+	ipc.on("constructDataPath", (event, strArr) => {
+		event.sender.send(strArr[1] + "-IMG", path.join(strArr[0], "Trak", "data", strArr[1], "assets", path.basename(strArr[2])));
+	});
+
 	// Handles the process of obtaining a library record based upon an autocomplete search.
 	ipc.on("getLibraryRecordAutocomplete", (event, txt) => {
 		// Define the library directory.

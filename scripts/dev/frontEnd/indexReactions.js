@@ -526,13 +526,19 @@ ipcRenderer.on("loadRows", (event, diff) => {
                     // Define the variables which will indicate whether a record is currently being watched and ongoing.
                     let visibilityCheck = "",
                         ongoingCheck = "";
+                    // // Define the record tooltip image if available.
+                    // let imgStr = "";
+                    // if(recordData.img[0] != "") {
+                    //     ipcRenderer.send("constructDataPath", [recordData.img[0], inputArr[1]]);
+                    //     let splitter1 = recordData.img[0].split("Trak/data"),
+                    //         splitter2 = recordData.img[0].split("Trak\\data"),
+                    //         split = inputArr[1] + (splitter1.length > 1 ? "/Trak/data" + splitter1[1] : "\\Trak\\data" + splitter2[1]);
+                    //     imgStr = '<img width="150" height="auto" src="' + split + '">';
+                    // }
                     // Define the record tooltip image if available.
                     let imgStr = "";
                     if(recordData.img[0] != "") {
-                        let splitter1 = recordData.img[0].split("Trak/data"),
-                            splitter2 = recordData.img[0].split("Trak\\data"),
-                            split = inputArr[1] + (splitter1.length > 1 ? "/Trak/data" + splitter1[1] : "\\Trak\\data" + splitter2[1]);
-                        imgStr = '<img width="150" height="auto" src="' + split + '">';
+                        ipcRenderer.send("constructDataPath", [inputArr[1], recordsArr[n][0], recordData.img[0]]);
                     }
                     // Proceed only if the record is an anime with related content.
                     if(recordData.category == "Anime" && recordData.content.length > 0) {
@@ -765,11 +771,26 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         }
                     }
                     // Attach the record tooltip only if there is something to display, either an image and/or text.
-                    if(imgStr != "") {
-                        tdNameOuterDiv.classList.add("tooltipped");
-                        tdNameOuterDiv.setAttribute("data-position", "right");
-                        tdNameOuterDiv.setAttribute("data-tooltip", imgStr);
+                    // Define the record tooltip image if available.
+                    // let imgStr = "";
+                    if(recordData.img[0] != "") {
+                        ipcRenderer.send("constructDataPath", [inputArr[1], recordsArr[n][0], recordData.img[0]]);
+                        ipcRenderer.once(recordsArr[n][0] + "-IMG", (imgEvent, imgLoc) => {
+                            prefixStr = '<img width="150" height="auto" src="' + imgLoc + '">';
+                            tdNameOuterDiv.classList.add("tooltipped");
+                            tdNameOuterDiv.setAttribute("data-position", "right");
+                            tdNameOuterDiv.setAttribute("data-tooltip", prefixStr + (imgStr.length > 0 ? "<br>" + imgStr : ""));
+                        });
+                        // let splitter1 = recordData.img[0].split("Trak/data"),
+                        //     splitter2 = recordData.img[0].split("Trak\\data"),
+                        //     split = inputArr[1] + (splitter1.length > 1 ? "/Trak/data" + splitter1[1] : "\\Trak\\data" + splitter2[1]);
+                        // imgStr = '<img width="150" height="auto" src="' + split + '">';
                     }
+                    // if(imgStr != "") {
+                    //     tdNameOuterDiv.classList.add("tooltipped");
+                    //     tdNameOuterDiv.setAttribute("data-position", "right");
+                    //     tdNameOuterDiv.setAttribute("data-tooltip", imgStr);
+                    // }
                     // If a synopsis is availble then create a link for it to open the synopsis modal.
                     if(recordData.synopsis != undefined && recordData.synopsis.length > 0) {
                         // Define the link and icon.
@@ -1221,8 +1242,8 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         }
                     });
                 });
-                // Initialize the tooltips.
-                initTooltips();
+                // // Initialize the tooltips.
+                // initTooltips();
                 // Initialize the filter genres/tags list.
                 genreListLoad("All", 5, true);
                 // Initialize the page modals.
@@ -1368,7 +1389,11 @@ ipcRenderer.on("loadRows", (event, diff) => {
                 // Send a request to the back-end to close the splash screen once the library records have been loaded.
                 ipcRenderer.send("removeSplash");
                 // Send a request to the back-end to load the application tutorial if necessary.
-                setTimeout(() => ipcRenderer.send("tutorialReady"), 500);
+                setTimeout(() => {
+                    ipcRenderer.send("tutorialReady");
+                    // Initialize the tooltips.
+                    initTooltips();
+                }, 500);
             }
         });
     });

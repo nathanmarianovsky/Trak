@@ -149,7 +149,8 @@ window.addEventListener("load", () => {
         updateCurrent = document.getElementById("updateCurrent"),
         updateChangelog = document.getElementById("updateChangelog"),
         addBookmark = document.getElementById("addBookmark"),
-        removeBookmark = document.getElementById("removeBookmark");
+        removeBookmark = document.getElementById("removeBookmark"),
+        resizeButton = document.getElementById("resizeWindow");
     // Define all page components which will be utilized.
     const tableBody = document.getElementById("tableBody"),
         XLSXTypeSwitchDiv = document.getElementById("XLSXTypeSwitchDiv"),
@@ -189,6 +190,10 @@ window.addEventListener("load", () => {
         mergePreloader = document.getElementById("mergePreloader");
     let submissionList = [],
         tabsLoader = false;
+    // Listen for a click event on the resize button in order to center the primary window with its default size parameters.
+    resizeButton.addEventListener("click", event => {
+        ipcRenderer.send("resizeWindow");
+    });
     // Listen for a click event on the add bookmark button in order to send a request to bookmark all checked records.
     addBookmark.addEventListener("click", e => {
         const list = checkList();
