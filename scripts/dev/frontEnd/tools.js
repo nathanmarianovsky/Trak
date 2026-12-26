@@ -564,6 +564,7 @@ const fadeOut = (el, diff) => {
 
 Creates a notification listing in the notifications modal.
 
+   - ipcElec provides the means to operate the Electron app. 
    - curPath is a string corresponding to the current user data path.
    - itemId is a string corresponding to the id of a record.
    - itemCategory is a string corresponding to the category of a record.
@@ -574,7 +575,7 @@ Creates a notification listing in the notifications modal.
    - itemSnooze is a string corresponding to the snooze date of a record notification.
 
 */
-const notificationCreation = (curPath, itemId, itemCategory, itemTitle, itemScenario, itemRelease, itemImg, itemSnooze) => {
+const notificationCreation = (ipcElec, curPath, itemId, itemCategory, itemTitle, itemScenario, itemRelease, itemImg, itemSnooze) => {
     // Define the portions of the notification listed item.
     const outerLI = document.createElement("li"),
         img = document.createElement("img"),
@@ -592,17 +593,25 @@ const notificationCreation = (curPath, itemId, itemCategory, itemTitle, itemScen
     outerLI.setAttribute("notificationScenario", itemScenario);
     outerLI.setAttribute("notificationRelease", itemRelease);
     outerLI.setAttribute("notificationSnooze", itemSnooze);
-    // Modify the saved absolute path of an association image to a relative one.
-    let splitter1 = itemImg.split("Trak/data"),
-        splitter2 = itemImg.split("Trak\\data"),
-        split = curPath + (splitter1.length > 1 ? "/Trak/data" + splitter1[1] : "\\Trak\\data" + splitter2[1]);
-    img.setAttribute("src", split);
-    img.classList.add("circle");
+    // Attach an image to the notification or a default placeholder if none is available.
+    if(itemImg != "") {
+        // Send a request to the back-end to furnish the absolute pathway of the record image.
+        ipcElec.send("constructDataPath", [1, curPath, itemId, itemImg]);
+        // Wait for the response unique to each record.
+        ipcElec.once(itemId + "-IMG-1", (imgEvent, imgLoc) => {
+            img.setAttribute("src", imgLoc);
+            img.classList.add("circle");
+        });
+    }
+    else {
+        imgIcon.classList.add("material-icons", "circle");
+        imgIcon.textContent = "notifications_active";
+    }
     imgIcon.classList.add("material-icons", "circle");
     imgIcon.textContent = "notifications_active";
     span.classList.add("title", "recordsNameRowDiv", "notificationsTitle");
     span.textContent = itemTitle + " (" + itemCategory + ")";
-    span.setAttribute("id", itemId);
+    span.setAttribute("id", itemId + "-Notification");
     // Process the corresponding notification date to be displayed.
     if(itemRelease != "") {
         let dateArr = itemRelease.split("-");
