@@ -71,22 +71,41 @@ Updates the current record image input.
    - curPath is a string corresponding to the current user data path.
 
 */
-const updateImgLoad = (category, imgElem, imgData, curPath) => {
+const updateImgLoad = (ipcElec, imgElem, imgData, curPath, curName) => {
+    const category = curName.split(/-(.*)/s)[0],
+        favImgLink = document.getElementById(category.toLowerCase() + "FavoriteImageLink");
+    // imgElem.setAttribute("src", imgElem.getAttribute("default"));
     if(imgData[0] != "") {
-        imgData = imgData.map(elem => {
-            let splitter1 = elem.split("Trak/data"),
-                splitter2 = elem.split("Trak\\data");
-            return curPath + (splitter1.length > 1 ? "/Trak/data" + splitter1[1] : "\\Trak\\data" + splitter2[1]);
+        // Send a request to the back-end to furnish the absolute pathway of the record image.
+        ipcElec.send("constructMultipleDataPaths", [0, curPath, curName, imgData]);
+        // Wait for the response unique to each record.
+        ipcElec.once(curName + "-IMGARR-0", (imgEvent, imgArr) => {
+            const imgStr = imgArr.join(",");
+            imgElem.setAttribute("list", imgStr);
+            imgElem.setAttribute("previous", imgStr);
+            imgElem.setAttribute("src", imgArr[0]);
+            favImgLink.style.visibility = "visible";
         });
+
+        // console.log(imgData, curPath, category, recName);
+
+        // imgData = imgData.map(elem => {
+        //     let splitter1 = elem.split("Trak/data"),
+        //         splitter2 = elem.split("Trak\\data");
+        //     return curPath + (splitter1.length > 1 ? "/Trak/data" + splitter1[1] : "\\Trak\\data" + splitter2[1]);
+        // });
     }
-    const imgStr = imgData.join(",");
-    imgElem.setAttribute("list", imgStr);
-    imgElem.setAttribute("previous", imgStr);
-    imgElem.setAttribute("src", imgData.length > 0 && imgData[0] != "" ? imgData[0] : imgElem.getAttribute("default"));
-    const favImgLink = document.getElementById(category.toLowerCase() + "FavoriteImageLink");
-    if(!imgElem.getAttribute("src").includes("imgDef.png")) {
-        favImgLink.style.visibility = "visible";
+    else {
+        imgElem.setAttribute("src", imgElem.getAttribute("default"));
     }
+    // const imgStr = imgData.join(",");
+    // imgElem.setAttribute("list", imgStr);
+    // imgElem.setAttribute("previous", imgStr);
+    // imgElem.setAttribute("src", imgData.length > 0 && imgData[0] != "" ? imgData[0] : imgElem.getAttribute("default"));
+    // const favImgLink = document.getElementById(category.toLowerCase() + "FavoriteImageLink");
+    // if(!imgElem.getAttribute("src").includes("imgDef.png")) {
+    //     favImgLink.style.visibility = "visible";
+    // }
     favImgLink.style.color = getComputedStyle(document.getElementById("categorySelection").parentNode.parentNode).backgroundColor;
 };
 

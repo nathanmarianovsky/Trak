@@ -312,7 +312,7 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                 relatedContentListeners(animeLicense);
                 animePremiereSeason.value = recordData.season;
                 animePremiereYear.value = recordData.year;
-                updateImgLoad("Anime", animeImg, recordData.img, recordArr[2]);
+                updateImgLoad(ipcRenderer, animeImg, recordData.img, recordArr[2], name);
                 updateGenreLoad("Anime", animeOtherGenres, recordData.genres);
                 relatedContentListeners(animeOtherGenres);
                 // Display a preloader to indicate that the page is still loading the anime related content. This can take a bit of time depending on the amount to be loaded.
