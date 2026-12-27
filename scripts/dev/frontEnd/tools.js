@@ -564,8 +564,7 @@ const fadeOut = (el, diff) => {
 
 Creates a notification listing in the notifications modal.
 
-   - ipcElec provides the means to operate the Electron app. 
-   - curPath is a string corresponding to the current user data path.
+   - ipcElec provides the means to operate the Electron app.
    - itemId is a string corresponding to the id of a record.
    - itemCategory is a string corresponding to the category of a record.
    - itemTitle is a string corresponding to the name of a record.
@@ -575,7 +574,7 @@ Creates a notification listing in the notifications modal.
    - itemSnooze is a string corresponding to the snooze date of a record notification.
 
 */
-const notificationCreation = (ipcElec, curPath, itemId, itemCategory, itemTitle, itemScenario, itemRelease, itemImg, itemSnooze) => {
+const notificationCreation = (ipcElec, itemId, itemCategory, itemTitle, itemScenario, itemRelease, itemImg, itemSnooze) => {
     // Define the portions of the notification listed item.
     const outerLI = document.createElement("li"),
         img = document.createElement("img"),
@@ -596,7 +595,7 @@ const notificationCreation = (ipcElec, curPath, itemId, itemCategory, itemTitle,
     // Attach an image to the notification or a default placeholder if none is available.
     if(itemImg != "") {
         // Send a request to the back-end to furnish the absolute pathway of the record image.
-        ipcElec.send("constructDataPath", [1, curPath, itemId, itemImg]);
+        ipcElec.send("constructDataPath", [1, itemId, itemImg]);
         // Wait for the response unique to each record.
         ipcElec.once(itemId + "-IMG-1", (imgEvent, imgLoc) => {
             img.setAttribute("src", imgLoc);

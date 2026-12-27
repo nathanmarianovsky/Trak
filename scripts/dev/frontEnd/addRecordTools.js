@@ -68,15 +68,15 @@ Updates the current record image input.
    - category is a string representing whether the current record if an anime, book, film, manga, or show.
    - imgElem is the page input corresponding to the record image.
    - imgData is an array containing the source links to record images.
-   - curPath is a string corresponding to the current user data path.
+   - curName is a string corresponding to the name of the current record.
 
 */
-const updateImgLoad = (ipcElec, imgElem, imgData, curPath, curName) => {
+const updateImgLoad = (ipcElec, imgElem, imgData, curName) => {
     // Define the page element corresponding to the favorite icon.
     const favImgLink = document.getElementById(curName.split(/-(.*)/s)[0].toLowerCase() + "FavoriteImageLink");
     if(imgData[0] != "") {
         // Send a request to the back-end to furnish the absolute pathway of the record image.
-        ipcElec.send("constructMultipleDataPaths", [0, curPath, curName, imgData]);
+        ipcElec.send("constructDataPaths", [0, curName, imgData]);
         // Wait for the response unique to each record to get a list of absolute pathways for all images.
         ipcElec.once(curName + "-IMGARR-0", (imgEvent, imgArr) => {
             // Concatenate all pathways together and attach this information onto the secondary window image element.
@@ -845,14 +845,20 @@ const associationCreation = (ipcApp, itemId, itemCategory, itemRel, itemTitle, i
                 hldr = itemRel.split("/");
             }
             outerLI.setAttribute("associationRelease", itemRel == "N/A" ? "" : hldr[2] + "-" + hldr[0] + "-" + hldr[1]);
-            // Modify the saved absolute path of an association image to a relative one.
-            let splitter1 = itemImg.split("Trak/data"),
-                splitter2 = itemImg.split("Trak\\data"),
-                split = imgBasePath + (splitter1.length > 1 ? "/Trak/data" + splitter1[1] : "\\Trak\\data" + splitter2[1]);
-            img.setAttribute("src", split);
-            img.classList.add("circle");
-            imgIcon.classList.add("material-icons", "circle");
-            imgIcon.textContent = "bookmark";
+            // Attach an image to the association or a default placeholder if none is available.
+            if(itemImg != "") {
+                // Send a request to the back-end to furnish the absolute pathway of the record image.
+                ipcApp.send("constructDataPath", [2, itemId, itemImg]);
+                // Wait for the response unique to each record.
+                ipcApp.once(itemId + "-IMG-2", (imgEvent, imgLoc) => {
+                    img.setAttribute("src", imgLoc);
+                    img.classList.add("circle");
+                });
+            }
+            else {
+                imgIcon.classList.add("material-icons", "circle");
+                imgIcon.textContent = "notifications_active";
+            }
             span.classList.add("title", "recordsNameRowDiv", "associationTitle");
             span.textContent = itemTitle;
             span.setAttribute("id", itemId);

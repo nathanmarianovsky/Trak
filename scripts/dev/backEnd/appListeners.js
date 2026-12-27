@@ -633,12 +633,12 @@ exports.addRecordListeners = (shell, BrowserWindow, path, fs, log, dev, ipc, too
 
 	// Handle the request for the absolute pathway of an image associated to a record on the primary window.
 	ipc.on("constructDataPath", (event, strArr) => {
-		event.sender.send(strArr[2] + "-IMG-" + strArr[0], path.join(strArr[1], "Trak", "data", strArr[2], "assets", path.basename(strArr[3])));
+		event.sender.send(strArr[1] + "-IMG-" + strArr[0], path.join(dataPath, "Trak", "data", strArr[1], "assets", path.basename(strArr[2])));
 	});
 
 	// Handle the request for the absolute pathway of an image array associated to a record on the secondary window.
-	ipc.on("constructMultipleDataPaths", (event, strArr) => {
-		event.sender.send(strArr[2] + "-IMGARR-" + strArr[0], strArr[3].map(elem => path.join(strArr[1], "Trak", "data", strArr[2], "assets", path.basename(elem))));
+	ipc.on("constructDataPaths", (event, strArr) => {
+		event.sender.send(strArr[1] + "-IMGARR-" + strArr[0], strArr[2].map(elem => path.join(dataPath, "Trak", "data", strArr[1], "assets", path.basename(elem))));
 	});
 
 	// Handles the process of obtaining a library record based upon an autocomplete search.
