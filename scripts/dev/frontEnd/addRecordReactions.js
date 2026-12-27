@@ -453,7 +453,7 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                 bookMediaType.value = recordData.media;
                 bookRating.value = recordData.rating;
                 if(recordData.rating != "N/A") { bookRating.classList.add("valid"); }
-                updateImgLoad("Book", bookImg, recordData.img, recordArr[2]);
+                updateImgLoad(ipcRenderer, bookImg, recordData.img, recordArr[2], name);
                 updateGenreLoad("Book", bookOtherGenres, recordData.genres);
                 relatedContentListeners(bookOtherGenres);
                 const updateBookPreloader = document.getElementById("bookPreloader");
@@ -532,7 +532,7 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                 relatedContentListeners(filmStarring);
                 filmRating.value = recordData.rating;
                 if(recordData.rating != "N/A") { filmRating.classList.add("valid"); }
-                updateImgLoad("Film", filmImg, recordData.img, recordArr[2]);
+                updateImgLoad(ipcRenderer, filmImg, recordData.img, recordArr[2], name);
                 updateGenreLoad("Film", filmOtherGenres, recordData.genres);
                 relatedContentListeners(filmOtherGenres);
                 const updateFilmPreloader = document.getElementById("filmPreloader");
@@ -601,7 +601,7 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                 updateFetchedDataDate(mangaEndDate, recordData.end, true);
                 relatedContentListeners(mangaEndDate);
                 updateFetchedDataDate(mangaEndDate, recordData.end, true);
-                updateImgLoad("Manga", mangaImg, recordData.img, recordArr[2]);
+                updateImgLoad(ipcRenderer, mangaImg, recordData.img, recordArr[2], name);
                 updateGenreLoad("Manga", mangaOtherGenres, recordData.genres);
                 relatedContentListeners(mangaOtherGenres);
                 // Display a preloader to indicate that the page is still loading the manga related content. This can take a bit of time depending on the amount to be loaded.
@@ -737,7 +737,7 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                 relatedContentListeners(showProductionCompanies);
                 updateFetchedDataString(showStarring, recordData.stars, true);
                 relatedContentListeners(showStarring);
-                updateImgLoad("Show", showImg, recordData.img, recordArr[2]);
+                updateImgLoad(ipcRenderer, showImg, recordData.img, recordArr[2], name);
                 updateGenreLoad("Show", showOtherGenres, recordData.genres);
                 relatedContentListeners(showOtherGenres);
                 // Display a preloader to indicate that the page is still loading the show related content. This can take a bit of time depending on the amount to be loaded.
