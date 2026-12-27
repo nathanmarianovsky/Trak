@@ -798,8 +798,21 @@ const associationsInit = ipcElec => {
         for(let m = 0; m < recordsArr[0].length; m++) {
             // Define the current library record data.
             let curData = JSON.parse(recordsArr[0][m][1]);
-            // Create an entry in the associations data object.
-            associationsDataObj[curData.name + " (" + curData.category + ")"] = (curData.img.length > 0 ? curData.img[0] : "");
+            // Proceed to extract the absolute path for the default image of the current record.
+            if(curData.img.length > 0 && curData.img[0] != "") {
+                // Send a request to the back-end to furnish the absolute pathway of the record image.
+                ipcElec.send("constructDataPath", [3, recordsArr[0][m][0], curData.img[0]]);
+                // Wait for the response unique to each record.
+                ipcElec.once(recordsArr[0][m][0] + "-IMG-3", (imgEvent, imgLoc) => {
+                    // Create an entry in the associations data object with the image attached.
+                    associationsDataObj[curData.name + " (" + curData.category + ")"] = imgLoc;
+                });
+            }
+            // If no image exists then do not attach anything.
+            else {
+                // Create an entry in the associations data object without the image attached.
+                associationsDataObj[curData.name + " (" + curData.category + ")"] = "";
+            }
         }
         // Update the associations autocomplete input options.
         associationsAutocomplete.updateData(associationsDataObj);
