@@ -17,7 +17,7 @@ Declare all of the necessary variables.
     - ipcRenderer provides the means to operate the Electron app.
 
 */
-var { ipcRenderer } = require("electron");
+var { ipcRenderer, webUtils } = require("electron");
 
 
 

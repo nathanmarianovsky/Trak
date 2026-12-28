@@ -280,12 +280,13 @@ const imgButtons = (favLink, prevBtn, addBtn, addInput, remBtn, nextBtn, recordI
             newStr = curList;
         // Iterate through the submitted files and add them to the list if they are not already included.
         newList.forEach(fle => {
+            let curPath = webUtils.getPathForFile(fle);
             if(newStr == "") {
-                recordImg.setAttribute("src", fle.path);
-                newStr = fle.path;
+                recordImg.setAttribute("src", curPath);
+                newStr = curPath;
             }
-            else if(!curList.includes(fle.path)) {
-                newStr += "," + fle.path;
+            else if(!curList.includes(curPath)) {
+                newStr += "," + curPath;
             }
         });
         recordImg.setAttribute("list", newStr);
