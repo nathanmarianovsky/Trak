@@ -468,7 +468,7 @@ exports.writeDataFile = (log, globalWin, curWin, writeData, mode, savePath, fs, 
 			fldr += "-" + (fs.readdirSync(path.join(savePath, "Trak", "data")).filter(file => fs.statSync(path.join(savePath, "Trak", "data", file)).isDirectory() && file.split("-").slice(0, -1).join("-") == fldr).length - 1);
 		}
 	}
-	if(mode == "U" && writeData.img[0] != "") { writeData.img = writeData.img.map(file => path.join(savePath, "Trak", "data", fldr, "assets", path.basename(file))); }
+	if(writeData.img.length > 0 && writeData.img[0] != "") { writeData.img = writeData.img.map(file => path.basename(file)); }
 	fs.writeFile(path.join(savePath, "Trak", "data", fldr, "data.json"), JSON.stringify(writeData), "UTF8", err => {
 		// If there was an error in writing to the data file, then notify the user.
 		if(err) {
