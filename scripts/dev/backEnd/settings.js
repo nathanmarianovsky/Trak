@@ -65,6 +65,7 @@ exports.updateSettings = (fs, path, log, ipc, app, dataArr, appDirectory, win, e
         "icon": dataArr[9],
         "autosave": dataArr[16],
         "update": dataArr[10],
+        "persistentFilter": dataArr[17],
         "active": {
             "anime": dataArr[11],
             "book": dataArr[12],

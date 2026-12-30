@@ -138,6 +138,7 @@ const passProcess = openingWindow => {
 						"icon": "grey",
 						"autosave": "3",
 						"update": true,
+						"persistentFilter": false,
 						"active": {
 							"anime": true,
 							"book": true,
@@ -207,6 +208,7 @@ const passProcess = openingWindow => {
 									    	secWinFullscreen = configObj.current.secondaryWindowFullscreen,
 									    	iconChoice = configObj.current.icon,
 									    	updateConfig = configObj.current.update,
+									    	persistentFilter = configObj.current.persistentFilter,
 									    	lightCondition = tools.lightOrDark(configObj.current.secondaryColor) == "light",
 											darkCondition = tools.lightOrDark(configObj.current.primaryColor) == "dark";
 								    }
@@ -219,6 +221,7 @@ const passProcess = openingWindow => {
 									    	secWinFullscreen = configObj.original.secondaryWindowFullscreen,
 									    	iconChoice = configObj.original.icon,
 									    	updateConfig = configObj.original.update,
+									    	persistentFilter = configObj.original.persistentFilter,
 									    	lightCondition = false,
 									    	darkCondition = true;
 								    }

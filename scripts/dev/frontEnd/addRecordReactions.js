@@ -861,7 +861,7 @@ window.addEventListener("load", () => {
             categories = ["Anime", "Book", "Film", "Manga", "Show"];
         categories.forEach(category => {
             // Fill the record page with the associated genre options.
-            genreListLoad(category, 6);
+            genreListLoad(ipcRenderer, category, 6);
             // Listen for a click on the save button.
             document.getElementById(category.toLowerCase() + "Save").addEventListener("click", e => {
                 e.preventDefault();

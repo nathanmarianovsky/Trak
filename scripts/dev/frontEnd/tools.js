@@ -434,7 +434,7 @@ const genreList = (type = "All") => {
     }
     else if(type == "Book") {
         genArr = ["Action", "Adventure", "Comedy", "Crime", "Dystopian", "Fantasy", "Fiction", "Historical", "Horror", "Mystery",
-            "Mythology", "Nonfiction", "Romance", "Satire", "Sci-Fi", "Thriller", "Tragedy", "Western"];
+            "Mythology", "Nonfiction", "Romance", "Satire", "SciFi", "Thriller", "Tragedy", "Western"];
     }
     else if(type == "Film") {
         genArr = ["Action", "Adventure", "AlternateHistory", "Amateur", "Animation", "Anthology", "Art", "Biopic", "Comedy",
@@ -475,12 +475,13 @@ const genreList = (type = "All") => {
 
 Appends all genre options as checkboxes.
 
+   - ipcElec provides the means to operate the Electron app.
    - type is a string that corresponds to the different cases 'All', 'Anime', 'Book', 'Film', 'Manga', and 'Show'.
    - cols is a number representing the number of columns for the genres/tags table.
    - filterLoad is a boolean representing whether the genres/tags are being appended to the index page filter.
 
 */
-const genreListLoad = (type, cols, filterLoad = false) => {
+const genreListLoad = (ipcElec, type, cols, filterLoad = false) => {
     // Define the genres form, list of genres, and number of columns and rows.
     const genresForm = filterLoad == false ? document.getElementById("category" + type + "Form2") : document.getElementById("filterForm"),
         genresLst = genreList(type),
@@ -491,7 +492,7 @@ const genreListLoad = (type, cols, filterLoad = false) => {
         // Construct a div to contain the row.
         let rowDiv = document.createElement("div");
         rowDiv.classList.add("genreRow");
-        // Iterate through all columnds needed.
+        // Iterate through all columns needed.
         for(let s = 0; s < cols; s++) {
             // Define the text associated to the genre.
             let filterGenreStr = "";
@@ -534,6 +535,9 @@ const genreListLoad = (type, cols, filterLoad = false) => {
         }
         // Append the row to the filter form.
         genresForm.append(rowDiv);
+    }
+    if(filterLoad) {
+        ipcElec.send("createFilterFile", genresLst);
     }
 };
 

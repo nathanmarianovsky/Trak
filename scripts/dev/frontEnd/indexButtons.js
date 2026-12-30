@@ -281,7 +281,8 @@ window.addEventListener("load", () => {
         // Hide the content search inputs.
         contentSearchDiv.style.display = "none";
         // Reset the genres/tags filter.
-        genreListLoad("All", 5, true);
+        genreListLoad(ipcRenderer, "All", 5, true);
+        ipcRenderer.send("persistentFilterCheck");
         // Hide the body scroll.
         document.body.style.overflowY = "hidden";
         // Display the categories and status portions of the filter.

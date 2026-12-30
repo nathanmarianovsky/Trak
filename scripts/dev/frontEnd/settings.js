@@ -183,7 +183,8 @@ window.addEventListener("load", () => {
             bookActive = document.getElementById("bookActive"),
             filmActive = document.getElementById("filmActive"),
             mangaActive = document.getElementById("mangaActive"),
-            showActive = document.getElementById("showActive");
+            showActive = document.getElementById("showActive"),
+            persistentFilter = document.getElementById("persistentFilter");
         // Display a notification if there was an error in reading the configuration file.
         if(configurationsFileStr == "") {
             M.toast({"html": "There was an error opening the configuration file associated to the application settings.", "classes": "rounded"});
@@ -226,6 +227,8 @@ window.addEventListener("load", () => {
             mangaActive.setAttribute("lastValue", "true");
             showActive.checked = true;
             showActive.setAttribute("lastValue", "true");
+            persistentFilter.checked = false;
+            persistentFilter.setAttribute("lastValue", "true");
         }
         // If the file loaded without issues populate the settings modal with the current application setup.
         else {
@@ -265,6 +268,8 @@ window.addEventListener("load", () => {
                 mangaActive.setAttribute("lastValue", configData[configData.current != undefined ? "current" : "original"].active.manga);
                 showActive.checked = configData[configData.current != undefined ? "current" : "original"].active.show;
                 showActive.setAttribute("lastValue", configData[configData.current != undefined ? "current" : "original"].active.show);
+                persistentFilter.checked = configData[configData.current != undefined ? "current" : "original"].persistentFilter;
+                persistentFilter.setAttribute("lastValue", configData[configData.current != undefined ? "current" : "original"].persistentFilter);
                 if(notificationsFileStr == "") {
                     M.toast({"html": "There was an error opening the notifications file associated to the application notifications.", "classes": "rounded"});
                 }
@@ -379,9 +384,29 @@ window.addEventListener("load", () => {
                         mangaActive.checked,
                         showActive.checked,
                         autosaveInterval.value,
+                        persistentFilter.checked,
                         tutorialLoad.checked
             		]);
                     ipcRenderer.send("notificationsIntervalSave", notificationsInterval.value);
+                    if(persistentFilter.checked) {
+                        const curFilter = [
+                            ["Bookmark", document.getElementById("filterBookmark").checked],
+                            ["Current", document.getElementById("filterCurrent").checked],
+                            ["Future", document.getElementById("filterFuture").checked],
+                            ["Watching", document.getElementById("filterWatching").checked],
+                            ["PlanToWatch", document.getElementById("filterPlanToWatch").checked],
+                            ["CategoryAnime", document.getElementById("filterCategoryAnime").checked],
+                            ["CategoryBook", document.getElementById("filterCategoryBook").checked],
+                            ["CategoryFilm", document.getElementById("filterCategoryFilm").checked],
+                            ["CategoryManga", document.getElementById("filterCategoryManga").checked],
+                            ["CategoryShow", document.getElementById("filterCategoryShow").checked]
+                        ];
+                        const filterGenres = genreList();
+                        filterGenres.forEach(gen => {
+                            curFilter.push(["Genre" + gen, document.getElementById("filterGenre" + gen).checked]);
+                        });
+                        ipcRenderer.send("updateFilterFile", curFilter);
+                    }
                     // Close the settings modal.
             		settingsModalInstance.close();
                 }

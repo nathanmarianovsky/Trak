@@ -111,6 +111,13 @@ ipcRenderer.on("introductionFileSaveFailure", event => {
 
 
 
+// Display a notification if there was an error in the update of the filter configuration file.
+ipcRenderer.on("filterFileSaveFailure", event => {
+    M.toast({"html": "There was an error in updating the filter configuration file.", "classes": "rounded"});
+});
+
+
+
 // Display a notification if there was an error opening the tutorial configuration file.
 ipcRenderer.on("introductionFileReadFailure", event => {
     M.toast({"html": "There was an error in reading the tutorial configuration file.", "classes": "rounded"});
@@ -1224,21 +1231,37 @@ ipcRenderer.on("loadRows", (event, diff) => {
                     }
                 });
                 // Initialize the filter genres/tags list.
-                genreListLoad("All", 5, true);
+                genreListLoad(ipcRenderer, "All", 5, true);
                 // Initialize the page modals.
                 initModal();
-                // Initialize the filter modal separately to add the functionality of filter application upon exit.
-                M.Modal.init(document.getElementById("filterModal"), { "onCloseStart": () => {
+                const filterFunc = () => {
                     window.scrollTo(0,0);
-                    const listHolder = Array.from(document.getElementsByClassName("tabSearchLink")).filter(elem => elem.classList.contains("active")),
-                        genresList = listHolder.length == 0 || document.getElementById("contentSearch").style.display != "none" ? genreList() : genreList(listHolder[0].textContent),
+                    const homeCondition = document.getElementById("contentSearch").style.display != "none",
+                        searchCondition = document.getElementById("indexHome").style.display != "none",
+                        listHolder = Array.from(document.getElementsByClassName("tabSearchLink")).filter(elem => elem.classList.contains("active")),
+                        genresList = listHolder.length == 0 || homeCondition ? genreList() : genreList(listHolder[0].textContent),
                         genreCheck = [];
+                    const currentFilter = [
+                        ["Bookmark", document.getElementById("filterBookmark").checked],
+                        ["Current", document.getElementById("filterCurrent").checked],
+                        ["Future", document.getElementById("filterFuture").checked],
+                        ["Watching", document.getElementById("filterWatching").checked],
+                        ["PlanToWatch", document.getElementById("filterPlanToWatch").checked],
+                        ["CategoryAnime", document.getElementById("filterCategoryAnime").checked],
+                        ["CategoryBook", document.getElementById("filterCategoryBook").checked],
+                        ["CategoryFilm", document.getElementById("filterCategoryFilm").checked],
+                        ["CategoryManga", document.getElementById("filterCategoryManga").checked],
+                        ["CategoryShow", document.getElementById("filterCategoryShow").checked]
+                    ];
                     // Define the filtered genres collection.
                     for(let j = 0; j < genresList.length; j++) {
-                        if(document.getElementById("filterGenre" + genresList[j]).checked == true) { genreCheck.push(genresList[j]); }
+                        let curGenreCheck = document.getElementById("filterGenre" + genresList[j]).checked;
+                        if(curGenreCheck) { genreCheck.push(genresList[j]); }
+                        if(homeCondition) { currentFilter.push(["Genre" + genresList[j], curGenreCheck]); }
                     }
+                    if(homeCondition) { ipcRenderer.send("updateFilterFile", currentFilter); }
                     // Handle the filtering on the home page.
-                    if(document.getElementById("contentSearch").style.display != "none") {
+                    if(homeCondition) {
                         // Define the category and genre arrays along with the record rows.
                         const categoryList = ["Anime", "Book", "Film", "Manga", "Show"],
                             catCheck = [],
@@ -1340,7 +1363,7 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         });
                     }
                     // Handle the filtering on the content search page.
-                    else if(document.getElementById("indexHome").style.display != "none") {
+                    else if(searchCondition) {
                         // Define the content search items.
                         const pageContent = [].concat(Array.from(document.getElementById("animeSearchContainer").children),
                             Array.from(document.getElementById("bookSearchContainer").children),
@@ -1364,7 +1387,24 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         clearTooltips();
                         initTooltips();
                     }
-                }});
+                };
+                // Initialize the filter modal separately to add the functionality of filter application upon exit.
+                M.Modal.init(document.getElementById("filterModal"), { "onCloseStart": filterFunc});
+                
+                ipcRenderer.send("persistentFilterCheck");
+                ipcRenderer.on("persistentFilterApplication", (filterEvent, filterSettings) => {
+                    console.log(filterSettings);
+                    filterSettings.forEach(iter => {
+                        document.getElementById("filter" + iter[0]).checked = iter[1];
+                    });
+                    // document.getElementById("filterApply").click();
+                    // filterModalInstances[0].close();
+                    filterFunc();
+                });
+
+
+
+
                 // Send a request to the back-end to close the splash screen once the library records have been loaded.
                 ipcRenderer.send("removeSplash");
                 // Intentionally set a small delay prior to moving on in order to give other components enough time to load properly.

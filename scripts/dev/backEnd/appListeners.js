@@ -1166,6 +1166,112 @@ exports.addSettingsListeners = (app, path, fs, log, ipc, originalPath, mainWindo
   		log.info("Opening the Github project page in the default browser.");
   		require("electron").shell.openExternal("https://github.com/nathanmarianovsky/Trak");
   	});
+
+  	// Handles the creation of a filter configuration file to be used in case the user desires to have a persistent filter.
+  	ipc.on("createFilterFile", (event, curGenres) => {
+  		let filterData = {
+  				"Bookmark": false,
+  				"Current": false,
+  				"Future": false,
+  				"Watching": false,
+  				"PlanToWatch": false,
+  				"CategoryAnime": false,
+  				"CategoryBook": false,
+  				"CategoryFilm": false,
+  				"CategoryManga": false,
+  				"CategoryShow": false
+  			};
+  		if(!fs.existsSync(path.join(originalPath, "Trak", "config", "filter.json"))) {
+  			curGenres.forEach(genre => { filterData["Genre" + genre] = false; });
+  			fs.writeFile(path.join(originalPath, "Trak", "config", "filter.json"), JSON.stringify(filterData), "UTF8", err => {
+	    		if(err) { 
+	    			log.error("There was an issue in saving the filter configuration file. Error Type: " + err.name + ". Error Message: " + err.message + ".");
+	    			event.sender.send("filterFileSaveFailure");
+	    		}
+	    		else {
+	    			log.info("The filter configuration file has been created.");
+	    		}
+	    	});
+  		}
+  		// else {
+	  	// 	// Read the data file associated to the filter.
+		// 	fs.readFile(path.join(originalPath, "Trak", "config", "filter.json"), "UTF8", (err, file) => {
+		// 		// Log that there was an issue reading the data file associated to the filter.
+		// 		if(err) {
+		// 			log.error("There was an issue reading the configuration file associated to the filter. A new one will be generated. Error Type: " + err.name + ". Error Message: " + err.message + ".");
+		//   			curGenres.forEach(genre => { filterData[genre] = false; });
+		// 		}
+		// 		else {
+		// 			const curFilter = JSON.parse(file);
+		// 			if(Object.keys(curFilter).length != curGenres.length - 10) {
+		// 				curGenres.forEach(genre => { filterData[genre] = false; });
+		// 			}
+		// 			else {
+		// 				filterData = curFilter;
+		// 			}
+		// 		}
+		// 		fs.writeFile(path.join(originalPath, "Trak", "config", "filter.json"), JSON.stringify(filterData), "UTF8", err => {
+		//     		if(err) { 
+		//     			log.error("There was an issue in saving the filter configuration file. Error Type: " + err.name + ". Error Message: " + err.message + ".");
+		//     			event.sender.send("filterFileSaveFailure");
+		//     		}
+		//     		else {
+		//     			log.info("The filter configuration file has been updated.");
+		//     		}
+		//     	});
+		// 	});
+  		// }
+  	});
+
+  	ipc.on("updateFilterFile", (event, submission) => {
+  		// Read the configuration file associated to the filter.
+		fs.readFile(path.join(originalPath, "Trak", "config", "filter.json"), "UTF8", (err, file) => {
+			// Log that there was an issue reading the data file associated to the filter.
+			if(err) { log.error("There was an issue reading the configuration file associated to the filter. A new one will be generated. Error Type: " + err.name + ". Error Message: " + err.message + "."); }
+			const curFilter = JSON.parse(file);
+			for(let t = 0; t < submission.length; t++) {
+				curFilter[submission[t][0]] = submission[t][1];
+  			}
+  			fs.writeFile(path.join(originalPath, "Trak", "config", "filter.json"), JSON.stringify(curFilter), "UTF8", err => {
+	    		if(err) { 
+	    			log.error("There was an issue in saving the filter configuration file. Error Type: " + err.name + ". Error Message: " + err.message + ".");
+	    			event.sender.send("filterFileSaveFailure");
+	    		}
+	    		else {
+	    			log.info("The filter configuration file has been updated.");
+	    		}
+	    	});
+		});
+  	});
+
+  	ipc.on("persistentFilterCheck", event => {
+  		// Read the application configuration file.
+		fs.readFile(path.join(originalPath, "Trak", "config", "configuration.json"), "UTF8", (err, file) => {
+			// Log that there was an issue reading the data file associated to the filter.
+			if(err) {
+				log.error("There was an issue reading the application configuration file. Error Type: " + err.name + ". Error Message: " + err.message + ".");
+				event.sender.send("persistentFilterApplication", []);
+			}
+			else {
+				if(JSON.parse(file).current.persistentFilter) {
+					// Read the configuration file associated to the filter.
+					fs.readFile(path.join(originalPath, "Trak", "config", "filter.json"), "UTF8", (filterErr, filterFile) => {
+						// Log that there was an issue reading the data file associated to the filter.
+						if(filterErr) {
+							log.error("There was an issue reading the configuration file associated to the filter. Error Type: " + err.name + ". Error Message: " + err.message + ".");
+							event.sender.send("persistentFilterApplication", []);
+						}
+						else {
+							event.sender.send("persistentFilterApplication", Object.entries(JSON.parse(filterFile)));
+						}
+					});
+				}
+				else {
+					event.sender.send("persistentFilterApplication", []);
+				}
+			}
+		});
+  	});
 };
 
 
