@@ -536,6 +536,7 @@ const genreListLoad = (ipcElec, type, cols, filterLoad = false) => {
         // Append the row to the filter form.
         genresForm.append(rowDiv);
     }
+    // If the home page filter is being loaded then tell the application to create a filter configuration file in case one does not already exist.
     if(filterLoad) {
         ipcElec.send("createFilterFile", genresLst);
     }

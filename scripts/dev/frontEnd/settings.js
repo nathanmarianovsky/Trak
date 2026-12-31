@@ -388,7 +388,9 @@ window.addEventListener("load", () => {
                         tutorialLoad.checked
             		]);
                     ipcRenderer.send("notificationsIntervalSave", notificationsInterval.value);
+                    // Proceed only if the user has requested a persistent filter.
                     if(persistentFilter.checked) {
+                        // Define the collection that will house all filter options and their currently set values.
                         const curFilter = [
                             ["Bookmark", document.getElementById("filterBookmark").checked],
                             ["Current", document.getElementById("filterCurrent").checked],
@@ -401,10 +403,13 @@ window.addEventListener("load", () => {
                             ["CategoryManga", document.getElementById("filterCategoryManga").checked],
                             ["CategoryShow", document.getElementById("filterCategoryShow").checked]
                         ];
+                        // Define the list of all current genres available in the filter.
                         const filterGenres = genreList();
+                        // Iterate through the filter genres and add them to the collection that will be used for the filter configuration file.
                         filterGenres.forEach(gen => {
                             curFilter.push(["Genre" + gen, document.getElementById("filterGenre" + gen).checked]);
                         });
+                        // Send a request to the back-end to update the filter configuration file based on the currently set preferences.
                         ipcRenderer.send("updateFilterFile", curFilter);
                     }
                     // Close the settings modal.

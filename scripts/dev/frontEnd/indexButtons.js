@@ -282,6 +282,7 @@ window.addEventListener("load", () => {
         contentSearchDiv.style.display = "none";
         // Reset the genres/tags filter.
         genreListLoad(ipcRenderer, "All", 5, true);
+        // Tell the application to apply the persistent filter if needed.
         ipcRenderer.send("persistentFilterCheck");
         // Hide the body scroll.
         document.body.style.overflowY = "hidden";

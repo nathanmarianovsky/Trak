@@ -1234,13 +1234,17 @@ ipcRenderer.on("loadRows", (event, diff) => {
                 genreListLoad(ipcRenderer, "All", 5, true);
                 // Initialize the page modals.
                 initModal();
+                // Define the function that will handle the application of the filter as set by the user.
                 const filterFunc = () => {
+                    // Force the user view to the top of the page.
                     window.scrollTo(0,0);
+                    // Define the conditions for determining whether the primary window is on the home or search portion of the page. Additionally define the relevant list of genres.
                     const homeCondition = document.getElementById("contentSearch").style.display != "none",
                         searchCondition = document.getElementById("indexHome").style.display != "none",
                         listHolder = Array.from(document.getElementsByClassName("tabSearchLink")).filter(elem => elem.classList.contains("active")),
                         genresList = listHolder.length == 0 || homeCondition ? genreList() : genreList(listHolder[0].textContent),
                         genreCheck = [];
+                    // Define the array that will contain the information to be saved for the persistent filter.
                     const currentFilter = [
                         ["Bookmark", document.getElementById("filterBookmark").checked],
                         ["Current", document.getElementById("filterCurrent").checked],
@@ -1253,12 +1257,15 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         ["CategoryManga", document.getElementById("filterCategoryManga").checked],
                         ["CategoryShow", document.getElementById("filterCategoryShow").checked]
                     ];
-                    // Define the filtered genres collection.
+                    // Iterate through all current genres.
                     for(let j = 0; j < genresList.length; j++) {
+                        // Check whether the current genre in the list has been checked off by the user.
                         let curGenreCheck = document.getElementById("filterGenre" + genresList[j]).checked;
+                        // Add the checked nature of the current genre to the appropriate collections.
                         if(curGenreCheck) { genreCheck.push(genresList[j]); }
                         if(homeCondition) { currentFilter.push(["Genre" + genresList[j], curGenreCheck]); }
                     }
+                    // If needed have the application update the filter configuration file.
                     if(homeCondition) { ipcRenderer.send("updateFilterFile", currentFilter); }
                     // Handle the filtering on the home page.
                     if(homeCondition) {
@@ -1335,6 +1342,7 @@ ipcRenderer.on("loadRows", (event, diff) => {
                                     pageTable[x].setAttribute("genreFiltered", "0");
                                 }
                             }
+                            // Update the filtered counts for the message on the bottom of the page.
                             if(pageTable[x].getAttribute("genreFiltered") == "1") {
                                 if(pageTable[x].getAttribute("category") == "Anime") { countersFiltered[0] += 1; }
                                 else if(pageTable[x].getAttribute("category") == "Book") { countersFiltered[1] += 1; }
@@ -1388,23 +1396,19 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         initTooltips();
                     }
                 };
-                // Initialize the filter modal separately to add the functionality of filter application upon exit.
+                // Initialize the filter modal separately to add the functionality of the filter application upon exit.
                 M.Modal.init(document.getElementById("filterModal"), { "onCloseStart": filterFunc});
-                
+                // Have the application check if the persistent filter is set to be applied.
                 ipcRenderer.send("persistentFilterCheck");
-                ipcRenderer.on("persistentFilterApplication", (filterEvent, filterSettings) => {
-                    console.log(filterSettings);
+                // Handle the request from the back-end on what filter options to set and to apply them.
+                ipcRenderer.on("persistentFilterApplication", (filterEvent, filterSettings) => {=
+                    // Iterate through all filter options to check the appropriate ones.
                     filterSettings.forEach(iter => {
                         document.getElementById("filter" + iter[0]).checked = iter[1];
                     });
-                    // document.getElementById("filterApply").click();
-                    // filterModalInstances[0].close();
+                    // Apply the set filter options.
                     filterFunc();
                 });
-
-
-
-
                 // Send a request to the back-end to close the splash screen once the library records have been loaded.
                 ipcRenderer.send("removeSplash");
                 // Intentionally set a small delay prior to moving on in order to give other components enough time to load properly.
