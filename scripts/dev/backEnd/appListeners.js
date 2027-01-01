@@ -1009,16 +1009,20 @@ exports.addAnimeListeners = (log, ipc, malScraper) => {
 		require("./animeTools").animeFetchSeason(log, malScraper, event, submissionArr);
 	});
 
+	// Handles the fetching of an anime record's link and score.
 	ipc.on("getAnimeLinkScore", (event, name) => {
-		// Fetch anime details.
+		// Fetch anime details based on the record name.
 	    malScraper.getInfoFromName(name, true, "anime").then(animeData => {
+	    	// Respond to the front-end with the anime link and score.
 	        event.sender.send("animeLinkScoreResult", [animeData.url, animeData.score]);
 	    }).catch(err => log.error("There was an issue in obtaining the link and score associated to the anime name " + name + ". Error Type: " + err.name + ". Error Message: " + err.message + "."));
 	});
 
+	// Handles the fetching of an anime record's score.
 	ipc.on("getAnimeScore", (event, link) => {
-		// Fetch anime details.
+		// Fetch anime details based on the record link.
 	    malScraper.getInfoFromURL(link).then(animeData => {
+	    	// Respond to the front-end with the anime link and score.
 	        event.sender.send("animeLinkScoreResult", [link, animeData.score]);
 	    }).catch(err => log.error("There was an issue in obtaining the score associated to the anime with link " + link + ". Error Type: " + err.name + ". Error Message: " + err.message + "."));
 	});

@@ -314,19 +314,21 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                 relatedContentListeners(animeLicense);
                 animePremiereSeason.value = recordData.season;
                 animePremiereYear.value = recordData.year;
+                updateImgLoad(ipcRenderer, animeImg, recordData.img, name);
+                updateGenreLoad("Anime", animeOtherGenres, recordData.genres);
+                relatedContentListeners(animeOtherGenres);
+                // Send a request to get the real time score of the current anime record
                 if(recordData.link != undefined && recordData.link != "") {
                     ipcRenderer.send("getAnimeScore", recordData.link);
                 }
                 else {
                     ipcRenderer.send("getAnimeLinkScore", recordData.name);
                 }
+                // Once the link and score of an anime have been fetched append the values to the page.
                 ipcRenderer.on("animeLinkScoreResult", (resEvent, result) => {
                     animeLink.value = result[0];
                     animeScore.value = result[1];
                 });
-                updateImgLoad(ipcRenderer, animeImg, recordData.img, name);
-                updateGenreLoad("Anime", animeOtherGenres, recordData.genres);
-                relatedContentListeners(animeOtherGenres);
                 // Display a preloader to indicate that the page is still loading the anime related content. This can take a bit of time depending on the amount to be loaded.
                 const updateAnimePreloader = document.getElementById("animePreloader");
                 updateAnimePreloader.style.top = "-32px";
