@@ -1401,7 +1401,7 @@ ipcRenderer.on("loadRows", (event, diff) => {
                 // Have the application check if the persistent filter is set to be applied.
                 ipcRenderer.send("persistentFilterCheck");
                 // Handle the request from the back-end on what filter options to set and to apply them.
-                ipcRenderer.on("persistentFilterApplication", (filterEvent, filterSettings) => {=
+                ipcRenderer.on("persistentFilterApplication", (filterEvent, filterSettings) => {
                     // Iterate through all filter options to check the appropriate ones.
                     filterSettings.forEach(iter => {
                         document.getElementById("filter" + iter[0]).checked = iter[1];
