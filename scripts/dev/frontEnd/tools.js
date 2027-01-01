@@ -163,15 +163,18 @@ const initDropdown = () => {
 
 Initialize the tabs on the page.
 
+   - ipcElec provides the means to operate the Electron app.
+   - scenario is an integer corresponding to the specific use case. 0 corresponds to the utilization on the content search portion of the primary window while 1 corresponds to the utilization in the database modal.
+
 */
-const initTabs = (scenario = 0) => {
+const initTabs = (ipcElec, scenario = 0) => {
     // Define the instances of the tabs on the page.
     if(scenario == 0) {
         let elemsTabs = document.querySelector("#contentSearchDiv .tabs");
         let instanceTabs = M.Tabs.init(elemsTabs, { "onShow": pageTab => {
             let tabTypeStr = pageTab.getAttribute("id").split("Search")[0],
                 tabType = tabTypeStr.charAt(0).toUpperCase() + tabTypeStr.slice(1);
-            genreListLoad(tabType, 5, true);
+            genreListLoad(ipcElec,tabType, 5, true);
             document.querySelector("#contentSearchDiv .indicator").style.display = "list-item";
             clearTooltips();
             initTooltips();

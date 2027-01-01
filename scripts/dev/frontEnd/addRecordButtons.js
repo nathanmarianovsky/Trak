@@ -111,6 +111,8 @@ const recordChoicesButtons = () => {
                 musicInput = document.getElementById("animeMusicians"),
                 animePremiereSeasonInput = document.getElementById("animePremiereSeason"),
                 animePremiereYearInput = document.getElementById("animePremiereYear"),
+                animeLink = document.getElementById("animeLink"),
+                animeScore = document.getElementById("animeScore"),
                 premiereArr = newResponse[14].split(" ");
             updateFetchedDataString(jnameInput, newResponse[1], updateDetector);
             setFetchedImages("Anime", btnColorFavorite, newResponse[2]);
@@ -122,6 +124,8 @@ const recordChoicesButtons = () => {
             updateFetchedDataTextArea(animeSynopsis, newResponse[13], updateDetector);
             animePremiereSeasonInput.value = premiereArr[0].toLowerCase();
             animePremiereYearInput.value = premiereArr[1];
+            animeLink.value = newResponse[15];
+            animeScore.value = newResponse[16];
             // Update the anime genres if available.
             genreFill("Anime", newResponse[7]);
             setTimeout(() => {

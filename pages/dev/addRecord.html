@@ -98,7 +98,11 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="input-field col s12">
+                            <div class="input-field col s2">
+                                <input id="animeScore" type="text" class="left" readonly="true" value="N/A">
+                                <label for="animeScore">Score: <a class="modal-trigger" href="#animeGlobalScoreModal"><i class="material-icons infoIcon">info</i></a></label>
+                            </div>
+                            <div class="input-field col s10">
                                 <textarea id="animeSynopsis" class="validate materialize-textarea"></textarea>
                                 <label for="animeSynopsis">Synopsis:</label>
                             </div>
@@ -248,6 +252,22 @@
                         <li><a id="animeAssociations" href="#associationsModal" class="btn-floating btn waves-effect waves-light tooltipped modal-trigger associationsBtn" data-position="left" data-tooltip="Associations"><i class="material-icons">local_library</i></a></li>
                         <li><a id="animeSeasons" href="#animeModal" class="btn-floating btn waves-effect waves-light tooltipped modal-trigger relatedContentBtn" data-position="left" data-tooltip="Related Content"><i class="material-icons">library_add</i></a></li>
                     </ul>
+                </div>
+                <div id="animeGlobalScoreModal" class="modal infoModal">
+                    <div class="modal-content">
+                        <h4 class="center">Anime Score</h4>
+                        <p>This value represents the current average score of the corresponding anime as listed on MyAnimeList. The default link generated for the anime can be modified below in case it does not correspond to the correct record.</p>
+                        <form class="col s10">
+                            <div class="row">
+                                <div class="input-field col s12">
+                                    <input id="animeLink" type="text" class="validate left autocomplete">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <a class="modal-close waves-effect waves-light btn-flat modalButtons">Exit</a>
+                    </div>
                 </div>
                 <div id="animeGlobalRatingModal" class="modal infoModal">
                     <div class="modal-content">

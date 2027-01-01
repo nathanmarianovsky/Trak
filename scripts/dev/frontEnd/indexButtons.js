@@ -231,7 +231,7 @@ window.addEventListener("load", () => {
         tabDivs.forEach(div => div.style.display = "none");
         defaultSearchDiv.style.display = "block";
         // Initialize the content search tabs.
-        initTabs();
+        initTabs(ipcRenderer);
         let tabIndicator = document.querySelector("#contentSearchDiv .indicator"),
             tabs = document.querySelector("#contentSearchDiv .tabs");
         tabs.style.backgroundColor = "#" + addAlpha(rgba2hex(getComputedStyle(databaseImportBtn).backgroundColor).substring(1), 0.6);
@@ -930,7 +930,7 @@ window.addEventListener("load", () => {
         databaseImportBtn.style.display = "inline-block";
         // Initialize the xlsx import tabs.
         if(tabsLoader == false) {
-            initTabs(1);
+            initTabs(ipcRenderer, 1);
             let tabIndicator = document.querySelector("#databaseModal .indicator"),
                 tabs = document.querySelector("#databaseModal .tabs");
             tabs.style.backgroundColor = "#" + addAlpha(rgba2hex(getComputedStyle(databaseImportBtn).backgroundColor).substring(1), 0.6);

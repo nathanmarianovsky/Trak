@@ -283,6 +283,8 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                     animeLicense = document.getElementById("animeLicense"),
                     animePremiereSeason = document.getElementById("animePremiereSeason"),
                     animePremiereYear = document.getElementById("animePremiereYear"),
+                    animeScore = document.getElementById("animeScore"),
+                    animeLink = document.getElementById("animeLink"),
                     animeImg = document.getElementById("addRecordAnimeImg"),
                     animeOtherGenres = document.getElementById("animeOtherGenres");
                 // Load the anime record portion of the addRecord page.
@@ -312,6 +314,16 @@ ipcRenderer.on("recordUpdateInfo", (event, name) => {
                 relatedContentListeners(animeLicense);
                 animePremiereSeason.value = recordData.season;
                 animePremiereYear.value = recordData.year;
+                if(recordData.link != undefined && recordData.link != "") {
+                    ipcRenderer.send("getAnimeScore", recordData.link);
+                }
+                else {
+                    ipcRenderer.send("getAnimeLinkScore", recordData.name);
+                }
+                ipcRenderer.on("animeLinkScoreResult", (resEvent, result) => {
+                    animeLink.value = result[0];
+                    animeScore.value = result[1];
+                });
                 updateImgLoad(ipcRenderer, animeImg, recordData.img, name);
                 updateGenreLoad("Anime", animeOtherGenres, recordData.genres);
                 relatedContentListeners(animeOtherGenres);

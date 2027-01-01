@@ -46,6 +46,7 @@ var animeSaveFunc = (auto = false) => {
         animePremiereSeason = document.getElementById("animePremiereSeason").value,
         animePremiereYear = document.getElementById("animePremiereYear").value,
         animeSynopsis = document.getElementById("animeSynopsis").value,
+        animeLink = document.getElementById("animeLink").value,
         animeImg = document.getElementById("addRecordAnimeImg").getAttribute("list").split(","),
         animeFiles = Array.from(document.getElementById("animeAddRecordFiles").files).map(elem => elem.path),
         otherGenres = document.getElementById("animeOtherGenres").value.split(",").map(elem => elem.trim()),
@@ -99,7 +100,7 @@ var animeSaveFunc = (auto = false) => {
         const submissionMaterial = ["Anime", animeName, animeJapaneseName, animeReview, animeDirectors, animeProducers, animeWriters,
             animeMusicians, animeStudio, animeLicense, animeFiles, [genresLst, genres, otherGenres], content, animeSynopsis,
             [document.getElementById("addRecordAnimeImg").getAttribute("list") == document.getElementById("addRecordAnimeImg").getAttribute("previous"), animeImg],
-            animeBookmarkValue, animePremiereSeason, animePremiereYear, oldTitle];
+            animeBookmarkValue, animePremiereSeason, animePremiereYear, animeLink, oldTitle];
         ipcRenderer.send("performSave", [(addRecordsNav.style.display != "none" || addRecordsNav.getAttribute("origin") == "content") ? false : true, submissionMaterial, auto, fidValue != null ? fidValue : ""]);
         saveAssociations("Anime", animeName, fidValue != null ? fidValue : "", ipcRenderer);
     }

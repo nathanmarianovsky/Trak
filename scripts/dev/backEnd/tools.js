@@ -290,6 +290,7 @@ exports.recordObjCreation = (path, fs, https, dir, providedData, extension) => {
 	    recordObj.bookmark = providedData[15];
 	    recordObj.season = providedData[16];
 	    recordObj.year = providedData[17];
+	    recordObj.link = providedData[18];
 	    recordObj.content = [];
     }
     // Modify the record object accordingly for a book record.

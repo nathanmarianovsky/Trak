@@ -288,7 +288,7 @@ exports.animeFetchDetails = (log, malScraper, tools, ev, name) => {
             });
         });
         // Fetch all possible images associated to the anime record.
-        malScraper.getPictures(animeData.title).then(malImgArr => {
+        malScraper.getPictures({ "name": animeData.title, "id": animeData.id }).then(malImgArr => {
             // Send the attained data to the front-end.
             log.info("MyAnimeList-Scraper has finished getting the details associated to the anime " + name + ".");
             let allImgArr = malImgArr.map(pic => pic.imageLink);
@@ -296,14 +296,16 @@ exports.animeFetchDetails = (log, malScraper, tools, ev, name) => {
             ev.sender.send("animeFetchDetailsResult", [
                 animeData.englishTitle, animeData.japaneseTitle, [animeData.picture, allImgArr], startDate, endDate,
                 animeData.type, animeData.episodes, animeData.genres, animeData.studios, directorsArr,
-                animeData.producers.concat(producersArr), writersArr, musicArr, animeData.synopsis, animeData.premiered
+                animeData.producers.concat(producersArr), writersArr, musicArr, animeData.synopsis,
+                animeData.premiered, animeData.url, animeData.score
             ]);
         }).catch(err => {
             log.error("There was an issue in obtaining the pictures associated to the anime record " + name + ". Error Type: " + err.name + ". Error Message: " + err.message + ".");
             ev.sender.send("animeFetchDetailsResult", [
                 animeData.englishTitle, animeData.japaneseTitle, [animeData.picture, [animeData.picture]], startDate, endDate,
                 animeData.type, animeData.episodes, animeData.genres, animeData.studios, directorsArr,
-                animeData.producers.concat(producersArr), writersArr, musicArr, animeData.synopsis, animeData.premiered
+                animeData.producers.concat(producersArr), writersArr, musicArr, animeData.synopsis,
+                animeData.premiered, animeData.url, animeData.score
             ]);
         });
     }).catch(err => log.error("There was an issue in obtaining the details associated to the anime name " + name + ". Error Type: " + err.name + ". Error Message: " + err.message + "."));
@@ -501,9 +503,10 @@ exports.animeRecordRequest = (BrowserWindow, ipc, path, fs, log, https, malScrap
             tools.arrayMove(allImgArr, allImgArr.indexOf(animeData.picture), 0);
             win.webContents.send("contentSearchFix");
             win.webContents.send("animeFetchDetailsResult", [
-                animeData.englishTitle, animeData.japaneseTitle, [animeData.picture, allImgArr], startDate, endDate,
+                animeData.englishTitle, animeData.japaneseTitle, [animeData.picture, [animeData.picture]], startDate, endDate,
                 animeData.type, animeData.episodes, animeData.genres, animeData.studios, directorsArr,
-                animeData.producers.concat(producersArr), writersArr, musicArr, animeData.synopsis, animeData.premiered
+                animeData.producers.concat(producersArr), writersArr, musicArr, animeData.synopsis,
+                animeData.premiered, link, animeData.score
             ]);
         }).catch(err => log.error("There was an issue getting the pictures associated to the anime " + animeData.title + ". Error Type: " + err.name + ". Error Message: " + err.message + "."));
     }).catch(err => log.error("There was an issue getting the anime details based on the url " + link + ". Error Type: " + err.name + ". Error Message: " + err.message + "."));
