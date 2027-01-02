@@ -459,7 +459,9 @@ ipcRenderer.on("loadRows", (event, diff) => {
         const tableDiv = document.getElementById("tableDiv"),
             tableBody = document.getElementById("tableBody"),
             synopsisPreloader = document.getElementById("synopsisPreloader"),
-            synopsisModalContent = document.getElementById("synopsisModalContent");
+            scorePreloader = document.getElementById("scorePreloader"),
+            synopsisModalContent = document.getElementById("synopsisModalContent"),
+            scoreModalContent = document.getElementById("scoreModalContent");
         tableDiv.style.height = (diff + 506) + "px";
         tableBody.innerHTML = "";
         let recordsArr = inputArr[0];
@@ -883,9 +885,9 @@ ipcRenderer.on("loadRows", (event, diff) => {
                     tdCategoryDiv.classList.add("recordsRowDiv", "left");
                     tdCategory.append(tdCategoryDiv);
                     // Modify the rating portion.
+                    let displayRating = "N/A";
                     if(recordData.category == "Anime") {
-                        let displayRating = "N/A",
-                            displayRatingArr = [];
+                        let displayRatingArr = [];
                         for(let a = 0; a < recordData.content.length; a++) {
                             if(recordData.content[a].scenario == "Single") {
                                 if(recordData.content[a].rating != "") {
@@ -917,8 +919,7 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         if(recordData.rating != "") { globalRatingsArr[recordData.category == "Book" ? 1 : 2].push(parseInt(recordData.rating)); }
                     }
                     else if(recordData.category == "Manga") {
-                        let displayRating = "N/A",
-                            displayRatingArr = [[],[]];
+                        let displayRatingArr = [[],[]];
                         for(let a = 0; a < recordData.content.length; a++) {
                             if(recordData.content[a].rating != "") {
                                 if(recordData.content[a].scenario == "Chapter") {
@@ -935,8 +936,7 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         if(displayRating != "N/A") { globalRatingsArr[3].push(parseFloat(displayRating)); }
                     }
                     if(recordData.category == "Show") {
-                        let displayRating = "N/A",
-                            displayRatingArr = [];
+                        let displayRatingArr = [];
                         for(let a = 0; a < recordData.content.length; a++) {
                             let ratingHolder = 0,
                                 ratingHolderArr = [];
@@ -957,6 +957,43 @@ ipcRenderer.on("loadRows", (event, diff) => {
                         tdRatingDiv.textContent = displayRating;
                     }
                     tdRatingDiv.classList.add("recordsRowDiv", "left");
+                    if(recordData.category == "Anime") {
+                        // Define the link and icon.
+                        let tdRatingLink = document.createElement("a"),
+                            tdRatingIcon = document.createElement("i");
+                        tdRatingLink.setAttribute("href", "#scoreModal");
+                        tdRatingIcon.setAttribute("recordName", recordData.name);
+                        tdRatingIcon.setAttribute("recordLink", recordData.link != undefined ? recordData.link : "");
+                        tdRatingIcon.setAttribute("recordRating", displayRating);
+                        tdRatingLink.classList.add("modal-trigger");
+                        tdRatingIcon.textContent = "info";
+                        tdRatingIcon.classList.add("material-icons", "synopsisInfoIcon");
+                        tdRatingDiv.classList.add("synopsisIconDiv");
+                        // Append the icon and link accordingly.
+                        tdRatingLink.append(tdRatingIcon);
+                        tdRatingDiv.append(tdRatingLink);
+                        // Listen for a click event on the icon in order to open the synopsis modal.
+                        tdRatingIcon.addEventListener("click", e => {
+                            scoreModalContent.style.display = "none";
+                            scorePreloader.style.display = "block";
+                            ipcRenderer.send("getAnimeScoreIndex", [e.target.getAttribute("recordName"), e.target.getAttribute("recordRating"), recordData.link != undefined ? recordData.link : ""]);
+                            ipcRenderer.on("sentAnimeScoreIndex", (scoreEvent, scoreArr) => {
+                                scorePreloader.style.display = "none";
+                                scoreModalContent.style.display = "block";
+                                document.getElementById("scoreModalRating").textContent = scoreArr[0];
+                                document.getElementById("scoreModalScore").textContent = scoreArr[1];
+                            });
+                        });
+
+
+
+                        // ipcRenderer.send("getAnimeScoreIndex", [recordData.name, recordData.rating, recordData.link != undefined ? recordData.link : ""]);
+                        // ipcRenderer.on("animeScore" + recordData.name, (scoreEvent, score) => {
+                            // tdRatingDiv.classList.add("tooltipped");
+                            // tdRatingDiv.setAttribute("data-position", "right");
+                            // tdRatingDiv.setAttribute("data-tooltip", "Score: " + score);
+                        // });
+                    }
                     tdRating.append(tdRatingDiv);
                     // Modify the genres portion.
                     let count = 0,

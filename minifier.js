@@ -41,6 +41,7 @@ const minifyFiles = async (htmlMinify, minify, cssnano, uglifyJS, cliProgress, f
 		htmlIcon = fs.readFileSync(path.join(__dirname, "pages", "dev", "icon.html")),
 		htmlBookmark = fs.readFileSync(path.join(__dirname, "pages", "dev", "bookmark.html")),
 		htmlSynopsis = fs.readFileSync(path.join(__dirname, "pages", "dev", "synopsis.html")),
+		htmlScore = fs.readFileSync(path.join(__dirname, "pages", "dev", "score.html")),
 		htmlImport = fs.readFileSync(path.join(__dirname, "pages", "dev", "import.html")),
 		htmlMerge = fs.readFileSync(path.join(__dirname, "pages", "dev", "merge.html")),
 		htmlIntroduction = fs.readFileSync(path.join(__dirname, "pages", "dev", "introduction.html")),
@@ -62,6 +63,7 @@ const minifyFiles = async (htmlMinify, minify, cssnano, uglifyJS, cliProgress, f
 	$("#iconModal").html(htmlIcon);
 	$("#bookmarkModal").html(htmlBookmark);
 	$("#synopsisModal").html(htmlSynopsis);
+	$("#scoreModal").html(htmlScore);
 	$("#importModal").html(htmlImport);
 	$("#mergeModal").html(htmlMerge);
 	$("#introductionModal").html(htmlIntroduction);

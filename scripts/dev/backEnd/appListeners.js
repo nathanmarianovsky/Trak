@@ -1026,6 +1026,39 @@ exports.addAnimeListeners = (log, ipc, malScraper) => {
 	        event.sender.send("animeLinkScoreResult", [link, animeData.score]);
 	    }).catch(err => log.error("There was an issue in obtaining the score associated to the anime with link " + link + ". Error Type: " + err.name + ". Error Message: " + err.message + "."));
 	});
+
+	// Handles the fetching of an anime record's link and score.
+	ipc.on("getAnimeLinkScoreIndex", (event, name) => {
+		// Fetch anime details based on the record name.
+	    malScraper.getInfoFromName(name, true, "anime").then(animeData => {
+	    	// Respond to the front-end with the anime score.
+	        event.sender.send("animeScore" + name, animeData.score);
+	    }).catch(err => log.error("There was an issue in obtaining the score associated to the anime name " + name + ". Error Type: " + err.name + ". Error Message: " + err.message + "."));
+	});
+
+	// Handles the fetching of an anime record's score.
+	ipc.on("getAnimeScoreIndex", (event, arr) => {
+		if(arr[2] != "") {
+			// Fetch anime details based on the record link.
+		    malScraper.getInfoFromURL(arr[2]).then(animeData => {
+		    	// Respond to the front-end with the anime link and score.
+		        event.sender.send("sentAnimeScoreIndex", [arr[1], animeData.score]);
+		    }).catch(err => {
+		    	log.error("There was an issue in obtaining the score associated to the anime with link " + link + ". Error Type: " + err.name + ". Error Message: " + err.message + ".");
+		    	event.sender.send("sentAnimeScoreIndex", [arr[1], "N/A"]);
+		    });
+		}
+		else {
+			// Fetch anime details based on the record name.
+		    malScraper.getInfoFromName(arr[0], true, "anime").then(animeData => {
+		    	// Respond to the front-end with the anime score.
+		        event.sender.send("sentAnimeScoreIndex", [arr[1], animeData.score]);
+		    }).catch(err => {
+		    	log.error("There was an issue in obtaining the score associated to the anime name " + name + ". Error Type: " + err.name + ". Error Message: " + err.message + ".");
+		    	event.sender.send("sentAnimeScoreIndex", [arr[1], "N/A"]);
+		    });
+		}
+	});
 };
 
 
